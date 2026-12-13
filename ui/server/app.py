@@ -233,8 +233,13 @@ async def load_model(model_path: str = "../../checkpoints/shannon_b1.pt"):
         if success:
             return {"success": True, "message": f"Model loaded from {model_path}", "info": model_manager.get_info()}
         else:
-            raise HTTPException(status_code=404, detail=f"Model not found at {model_path}")
+            raise HTTPException(status_code=404, detail=f"Failed to load model from {model_path}")
+    except HTTPException:
+        # HTTPException（如上面的 404）应原样返回，避免被下面的兜底逻辑吞掉 detail
+        raise
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
 
 

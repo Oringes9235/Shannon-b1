@@ -99,7 +99,8 @@ class ModelManager:
             # 加载分词器
             tokenizer_path = model_path.replace('.pt', '_tokenizer.json')
             if os.path.exists(tokenizer_path):
-                with open(tokenizer_path, 'r') as f:
+                # Windows 下默认编码是 GBK，必须显式指定 UTF-8，否则读取含特殊字符的 tokenizer JSON 会失败
+                with open(tokenizer_path, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                 if 'char_to_idx' in data:
                     from src.data import CharTokenizer
